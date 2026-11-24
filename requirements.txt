@@ -1,0 +1,15 @@
+# Temel (veri, simulator, analiz)
+redivis>=0.22
+numpy
+opencv-python
+pandas
+matplotlib
+scikit-learn
+scipy
+tqdm
+# Model (Parca 2-3). torch'u https://pytorch.org/get-started/locally/ adresindeki komutla kurun.
+torch
+torchvision
+torchxrayvision
+# Gelistirme: not defteri ciktilarini commit'ten once temizler
+nbstripout

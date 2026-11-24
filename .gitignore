@@ -1,0 +1,33 @@
+# --- Veri: CheXpert / CheXphoto kullanim sozlesmesi paylasima izin vermez ---
+data/
+# gercek fotograf/rontgen kontrol goruntuleri
+results/kontrol/
+# veri seti dosya listeleri
+results/kesif_*
+results/**/*.jpg
+results/**/*.png
+# gercek rontgen iceren sekiller (yalniz bildiride)
+figures/private/
+# elle etiketler (hasta yollari icerir)
+moire_labels*.csv
+
+# --- Model ve buyuk ciktilar ---
+*.pt
+*.pth
+*.ckpt
+checkpoints/
+runs/
+# desen bankasi (yeniden uretilebilir)
+bank/
+
+# --- Ortam ---
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.part.jpg
+.DS_Store
+Thumbs.db
+.env
+
+# --- Kisisel notlar ---
+PROJE_BAGLAMI.md
