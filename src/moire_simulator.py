@@ -22,7 +22,7 @@ def subpixel_coefs(c, fill, n=4):
 
 def simulate_photo(img, a=2.0, theta_deg=2.0, tilt=0.0, fill=0.8, screen_h=1080,
                    psf_sigma=0.7, n_harm=4, read_noise=0.005, full_well=2000,
-                   jpeg_q=85, out_h=512, rng=None, return_raw_gray=False):
+                   jpeg_q=85, out_h=512, rng=None, return_raw_gray=False, chunk=1_000_000):
     rng = np.random.default_rng() if rng is None else rng
     s = screen_h / img.shape[0]
     img_s = cv2.resize(img.astype(np.float32), None, fx=s, fy=s,
@@ -51,22 +51,27 @@ def simulate_photo(img, a=2.0, theta_deg=2.0, tilt=0.0, fill=0.8, screen_h=1080,
                      borderMode=cv2.BORDER_CONSTANT, borderValue=0)
     chan = np.ones((Hc, Wc), np.int8); chan[0::2, 0::2] = 0; chan[1::2, 1::2] = 2
     raw = np.zeros((Hc, Wc), np.float32)
+    uf, vf, bf, rf = u.ravel(), v.ravel(), base.ravel(), raw.ravel()
     for c in range(3):
-        m = chan == c
-        uc, vc = u[m].astype(np.float64), v[m].astype(np.float64)
+        idx_all = np.flatnonzero((chan == c).ravel())
         k, ck, dl = subpixel_coefs(c, fill, n_harm)
-        P = np.zeros(uc.shape, np.complex128)
-        ex_u = {kk: np.exp(2j * np.pi * kk * uc) for kk in k}
-        ex_v = {ll: np.exp(2j * np.pi * ll * vc) for ll in k}
+        terms = []                                           # (kk, ll, coef) with non-negligible weight
         for i, kk in enumerate(k):
             for j, ll in enumerate(k):
                 f = J.T @ np.array([kk, ll], float)          # screen harmonic -> sensor frequency
                 H = np.sinc(f[0]) * np.sinc(f[1]) * np.exp(-2 * np.pi**2 * psf_sigma**2 * (f @ f))
                 coef = ck[i] * dl[j] * H
-                if abs(coef) < 1e-4:
-                    continue
+                if abs(coef) >= 1e-4:
+                    terms.append((kk, ll, coef))
+        for s0 in range(0, idx_all.size, chunk):             # chunked: identical math, bounded memory
+            idx = idx_all[s0:s0 + chunk]
+            uc, vc = uf[idx].astype(np.float64), vf[idx].astype(np.float64)
+            ex_u = {kk: np.exp(2j * np.pi * kk * uc) for kk in k}
+            ex_v = {ll: np.exp(2j * np.pi * ll * vc) for ll in k}
+            P = np.zeros(uc.shape, np.complex128)
+            for kk, ll, coef in terms:
                 P += coef * ex_u[kk] * ex_v[ll]
-        raw[m] = base[m] * P.real
+            rf[idx] = bf[idx] * P.real
     raw = raw * 3 / fill**2 * rng.uniform(0.8, 1.0)
     raw = rng.poisson(raw.clip(0, 1) * full_well) / full_well
     raw = (raw + rng.normal(0, read_noise, raw.shape)).clip(0, 1)

@@ -5,11 +5,16 @@ results/kontrol/
 # veri seti dosya listeleri
 results/kesif_*
 results/**/*.jpg
-results/**/*.png
 # gercek rontgen iceren sekiller (yalniz bildiride)
 figures/private/
 # elle etiketler (hasta yollari icerir)
 moire_labels*.csv
+# goruntu basina turetilmis veri (hasta kimlikleri, tahminler, olcumler, homografiler)
+results/kalibrasyon_kumesi.csv
+results/olcum_*
+results/_*
+results/q2_txrv_tahminler.csv
+*.npz
 
 # --- Model ve buyuk ciktilar ---
 *.pt

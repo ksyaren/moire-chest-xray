@@ -9,7 +9,7 @@ Kurallar (PROJE_BAGLAMI.md):
 - Test: CheXphoto Nokia / iPhone / OnePlus FRONTAL fotograflari + eslesik CheXpert orijinalleri.
 - CheXphoto fotograflari egitimde KULLANILMAZ.
 - Etiket politikasi (EGITIM icin): -1 -> Atelectasis ve Edema icin 1 (U-Ones), digerleri 0 (U-Zeros); bos -> 0.
-- <bulgu>_raw sutunlari ham etiketi tutar (1/0/-1/bos). TEST degerlendirmesinde -1 ve bos olanlar o bulgu icin maskelenir.
+- <bulgu>_raw sutunlari ham etiketi tutar (1/0/-1/bos). Degerlendirmede: 1 pozitif, 0 ve bos negatif, -1 maskelenir.
 - Dislananlar: bozuk dosya, orijinali olmayan fotograflar (excluded=1, sebep yazili).
 Dosya tasimaz; yalnizca data/splits.csv yazar.
 """

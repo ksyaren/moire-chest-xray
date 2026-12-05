@@ -1,0 +1,7 @@
+{
+  "esik": 0.0007453539100526539,
+  "youden": 0.4993252361673414,
+  "auroc": 0.753936122357175,
+  "n": 192,
+  "kaynak": "kalibrasyon kumesi (200 elle etiket)"
+}
