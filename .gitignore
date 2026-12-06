@@ -36,3 +36,6 @@ Thumbs.db
 
 # --- Kisisel notlar ---
 PROJE_BAGLAMI.md
+# yon duzeltme deneyi: goruntu basina ciktilar (yalniz ozet json depoya girer)
+results/yon/*
+!results/yon/yon_siniflandirici.json

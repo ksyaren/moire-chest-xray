@@ -122,3 +122,19 @@ Bu belge, deneyler calistirilmadan ONCE yazildi. Sonradan degisiklik yapilirsa t
 - 5 Aralik 2026 (KESIF, sonuclar goruldukten sonra): Grad-CAM incelemesinde Nokia fotograflarinin ~%50'sinin rontgeni ~90 derece
   donuk gosterdigi fark edildi. `scripts/28_q2_donukluk.py` bu alt grubu ayri raporlar. Donukluk moire'li ve moire'siz
   gruplarda esit (%49.5 / %49.3), dolayisiyla moire karsilastirmasini karistirmiyor. Kesif analizi olarak raporlanir.
+
+## Ek deney: test aninda yon duzeltme (5 Aralik 2026; tanim sonuc gorulmeden yazildi)
+- Gerekce: Q2 kesif analizi (28) Nokia kaybinin donuk fotograflarda yogunlastigini gosterdi. Bu deney, egitim yapmadan,
+  test aninda fotografin 90 derecenin katlariyla dik konuma cevrilmesinin acigi ne kadar kapattigini olcer.
+- Iki yontem: (1) ORACLE: k = round(-aci/90) mod 4, aci 22_hizalama_olcum.py homografisinden (dijitali kullanir; ust sinir).
+  (2) OTOMATIK: oz-denetimli yon siniflandirici (ResNet-18, ImageNet), YALNIZCA CheXpert egitim bolumunun dijital
+  goruntulerinden, 4 donusle (0/90/180/270) ve fotograf benzeri artirmalarla egitilir; etiket ve test verisi kullanilmaz.
+  Secim icin val bolumu dijital goruntulerinde dogruluk raporlanir; test fotograflarinda oracle'a gore dogruluk ayrica raporlanir.
+- Modeller: 25 Q3 modeli (C0-C4 x 5 tohum) ve 3 TorchXRayVision modeli; ham tahminler mevcut dosyalardan.
+  Tutarlilik kontrolu: yeniden hesaplanan ham tahminler kayitli tahminlerle uyusmali.
+- Analiz: hizalamasi kabul edilen fotograflar, kalibrasyon hastalari haric; acik (foto - ayni dijital) ham / oracle-dik /
+  otomatik-dik; Q3 icin hiyerarsik bootstrap (hasta + tohum). Telefonlar ayri; Nokia donuk/duz alt gruplari ayrica.
+- 6 Aralik 2026: Yon duzeltme deneyi calistirildi (29, yerel RTX 3050). Yon siniflandirici val dogrulugu %99.9; test fotograflarinda
+  oracle ile uyum Nokia %100, iPhone %99.1, OnePlus %100. Analiz: `scripts/30_yon_analiz.py` -> `results/yon_ozet/`.
+- 6 Aralik 2026 (SONUCLAR GORULDUKTEN SONRA, duyarlilik): olcum hatasi icin `scripts/31_moire_etiket_duyarlilik.py`:
+  moire gruplari elle etiketlerle (kalibrasyon kumesi) ve olcum siniflamasinin zayiflatma katsayisi (PPV+NPV-1 = 0.48).

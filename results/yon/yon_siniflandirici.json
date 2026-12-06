@@ -1,0 +1,45 @@
+{
+ "model": "resnet18 (ImageNet)",
+ "n_train": 20000,
+ "n_val": 3000,
+ "epoch": 3,
+ "batch": 64,
+ "egitim_verisi": "CheXpert egitim bolumu, yalnizca dijital goruntuler; etiket kullanilmadi",
+ "log": [
+  {
+   "epoch": 1,
+   "val_dogruluk_foto_benzeri": 0.998,
+   "val_dogruluk_dijital": 0.9986666666666667,
+   "sure_s": 224
+  },
+  {
+   "epoch": 2,
+   "val_dogruluk_foto_benzeri": 0.999,
+   "val_dogruluk_dijital": 0.999,
+   "sure_s": 407
+  },
+  {
+   "epoch": 3,
+   "val_dogruluk_foto_benzeri": 0.999,
+   "val_dogruluk_dijital": 0.999,
+   "sure_s": 584
+  }
+ ],
+ "test_dogruluk": {
+  "nokia": {
+   "n": 2025,
+   "oracle_donuk": 1008,
+   "otomatik_oracle_ile_ayni": 0.9995
+  },
+  "iphone": {
+   "n": 762,
+   "oracle_donuk": 1,
+   "otomatik_oracle_ile_ayni": 0.9908
+  },
+  "oneplus": {
+   "n": 202,
+   "oracle_donuk": 0,
+   "otomatik_oracle_ile_ayni": 1.0
+  }
+ }
+}
